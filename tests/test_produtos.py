@@ -105,8 +105,9 @@ def test_atualizar_produto(admin_com_token):
     criado = requests.post(f"{BASE_URL}/produtos", json=payload, headers=headers)
     produto_id = criado.json()["_id"]
 
+    nome_atualizado = f"Produto Atualizado {random.randint(1, 100000)}"
     atualizado = {
-        "nome": "Produto Atualizado",
+        "nome": nome_atualizado,
         "preco": 120,
         "descricao": "atualizado",
         "quantidade": 5,
@@ -120,7 +121,7 @@ def test_atualizar_produto(admin_com_token):
     assert body["message"] == "Registro alterado com sucesso"
 
     consulta = requests.get(f"{BASE_URL}/produtos/{produto_id}")
-    assert consulta.json()["nome"] == "Produto Atualizado"
+    assert consulta.json()["nome"] == nome_atualizado
     assert consulta.json()["preco"] == 120
 
     requests.delete(f"{BASE_URL}/produtos/{produto_id}", headers=headers)
